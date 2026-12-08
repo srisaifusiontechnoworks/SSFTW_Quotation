@@ -8,7 +8,10 @@ const connectDB = async () => {
   }
   if (!cachedPromise) {
     cachedPromise = mongoose
-      .connect(process.env.MONGODB_URI)
+      .connect(process.env.MONGODB_URI, {
+        maxPoolSize: 10,
+        serverSelectionTimeoutMS: 5000,
+      })
       .then((conn) => {
         console.log(`MongoDB Connected: ${conn.connection.host}`);
         return conn;

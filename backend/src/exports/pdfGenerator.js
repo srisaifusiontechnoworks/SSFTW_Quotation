@@ -1,4 +1,5 @@
-const puppeteer = require('puppeteer');
+const puppeteer = require('puppeteer-core');
+const chromium = require('@sparticuz/chromium');
 
 const formatCurrency = (amount, currency = 'INR') => {
   const num = Number(amount || 0);
@@ -345,16 +346,32 @@ const buildQuotationHtml = (q) => {
 </html>`;
 };
 
+const getBrowserLaunchOptions = async () => {
+  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_VERSION) {
+    return {
+      args: chromium.args,
+      defaultViewport: chromium.defaultViewport,
+      executablePath: await chromium.executablePath(),
+      headless: chromium.headless,
+    };
+  }
+
+  return {
+    executablePath:
+      process.env.CHROME_EXECUTABLE_PATH ||
+      'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    headless: true,
+    args: ['--no-sandbox', '--disable-setuid-sandbox'],
+  };
+};
+
 const generateQuotationPdf = async (quotation) => {
   const html = buildQuotationHtml(quotation);
-  const browser = await puppeteer.launch({
-    headless: 'new',
-    args: ['--no-sandbox', '--disable-setuid-sandbox'],
-  });
+  const browser = await puppeteer.launch(await getBrowserLaunchOptions());
 
   try {
     const page = await browser.newPage();
-    await page.setContent(html, { waitUntil: 'networkidle0' });
+    await page.setContent(html, { waitUntil: 'domcontentloaded' });
     const pdfBuffer = await page.pdf({
       format: 'A4',
       printBackground: true,
