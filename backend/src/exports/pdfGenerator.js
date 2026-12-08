@@ -1,4 +1,3 @@
-const puppeteer = require('puppeteer-core');
 const chromium = require('@sparticuz/chromium');
 
 const formatCurrency = (amount, currency = 'INR') => {
@@ -366,6 +365,7 @@ const getBrowserLaunchOptions = async () => {
 };
 
 const generateQuotationPdf = async (quotation) => {
+  const { default: puppeteer } = await import('puppeteer-core');
   const html = buildQuotationHtml(quotation);
   const browser = await puppeteer.launch(await getBrowserLaunchOptions());
 
