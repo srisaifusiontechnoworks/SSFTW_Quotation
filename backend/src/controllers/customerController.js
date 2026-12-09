@@ -64,8 +64,12 @@ const createCustomer = async (req, res, next) => {
 
     const cleanContacts = Array.isArray(contacts)
       ? contacts
-          .map((c) => ({ name: (c?.name || '').trim(), phone: (c?.phone || '').trim() }))
-          .filter((c) => c.name || c.phone)
+          .map((c) => ({
+            name: (c?.name || '').trim(),
+            phone: (c?.phone || '').trim(),
+            email: (c?.email || '').trim(),
+          }))
+          .filter((c) => c.name || c.phone || c.email)
       : [];
 
     const customer = await Customer.create({

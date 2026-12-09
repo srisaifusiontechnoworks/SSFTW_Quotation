@@ -34,6 +34,7 @@ export default function QuotationFormPage() {
     gstin: '',
     contactPerson: '',
     contactNumber: '',
+    contactEmail: '',
   });
   const [items, setItems] = useState([]);
 
@@ -90,6 +91,7 @@ export default function QuotationFormPage() {
         gstin: found.gstin || '',
         contactPerson: firstContact?.name || '',
         contactNumber: firstContact?.phone || found.contactNumber || '',
+        contactEmail: firstContact?.email || '',
       });
     }
   };
@@ -478,6 +480,7 @@ export default function QuotationFormPage() {
                     ...customerSnapshot,
                     contactPerson: selectedName,
                     contactNumber: match ? match.phone : customerSnapshot.contactNumber,
+                    contactEmail: match ? match.email || '' : customerSnapshot.contactEmail,
                   });
                 }}
                 className="w-full px-3 py-2 border border-neutral-300 rounded text-sm bg-white"
@@ -508,6 +511,19 @@ export default function QuotationFormPage() {
               value={customerSnapshot.contactNumber}
               onChange={(e) =>
                 setCustomerSnapshot({ ...customerSnapshot, contactNumber: e.target.value })
+              }
+              className="w-full px-3 py-2 border border-neutral-300 rounded text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold uppercase text-neutral-600 mb-1">
+              Contact Email
+            </label>
+            <input
+              type="email"
+              value={customerSnapshot.contactEmail || ''}
+              onChange={(e) =>
+                setCustomerSnapshot({ ...customerSnapshot, contactEmail: e.target.value })
               }
               className="w-full px-3 py-2 border border-neutral-300 rounded text-sm"
             />

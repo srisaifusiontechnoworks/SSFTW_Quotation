@@ -81,6 +81,7 @@ const quotationSchema = new mongoose.Schema(
       gstin: { type: String, default: '' },
       contactPerson: { type: String, default: '' },
       contactNumber: { type: String, default: '' },
+      contactEmail: { type: String, default: '' },
     },
     salespersonId: {
       type: mongoose.Schema.Types.ObjectId,

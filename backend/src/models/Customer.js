@@ -48,6 +48,7 @@ const customerSchema = new mongoose.Schema(
       {
         name: { type: String, trim: true, default: '' },
         phone: { type: String, trim: true, default: '' },
+        email: { type: String, trim: true, default: '' },
       },
     ],
     status: {

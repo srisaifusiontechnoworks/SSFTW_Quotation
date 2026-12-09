@@ -11,7 +11,7 @@ const emptyCustomer = {
   postalCode: '',
   gstin: '',
   contactNumber: '',
-  contacts: [{ name: '', phone: '' }],
+  contacts: [{ name: '', phone: '', email: '' }],
 };
 
 export default function CustomersPage() {
@@ -51,8 +51,8 @@ export default function CustomersPage() {
       contactNumber: c.contactNumber || '',
       contacts:
         c.contacts && c.contacts.length > 0
-          ? c.contacts.map((ct) => ({ name: ct.name || '', phone: ct.phone || '' }))
-          : [{ name: '', phone: c.contactNumber || '' }],
+          ? c.contacts.map((ct) => ({ name: ct.name || '', phone: ct.phone || '', email: ct.email || '' }))
+          : [{ name: '', phone: c.contactNumber || '', email: '' }],
     });
     setEditingId(c._id);
     setError('');
@@ -153,7 +153,7 @@ export default function CustomersPage() {
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-lg">
+          <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="px-6 py-4 bg-neutral-950 text-white flex items-center justify-between">
               <h2 className="font-bold">{editingId ? 'Edit Customer' : 'Add Customer'}</h2>
               <button onClick={() => setModalOpen(false)}>
@@ -259,7 +259,7 @@ export default function CustomersPage() {
                       onClick={() =>
                         setForm({
                           ...form,
-                          contacts: [...(form.contacts || []), { name: '', phone: '' }],
+                          contacts: [...(form.contacts || []), { name: '', phone: '', email: '' }],
                         })
                       }
                       className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-800 hover:text-neutral-950 cursor-pointer"
@@ -279,7 +279,7 @@ export default function CustomersPage() {
                             updated[idx] = { ...updated[idx], name: e.target.value };
                             setForm({ ...form, contacts: updated });
                           }}
-                          className="sm:col-span-6 px-3 py-2 border border-neutral-300 rounded text-sm"
+                          className="sm:col-span-4 px-3 py-2 border border-neutral-300 rounded text-sm"
                         />
                         <input
                           placeholder="Contact Number"
@@ -293,7 +293,18 @@ export default function CustomersPage() {
                               contactNumber: idx === 0 ? e.target.value : form.contactNumber,
                             });
                           }}
-                          className="sm:col-span-5 px-3 py-2 border border-neutral-300 rounded text-sm"
+                          className="sm:col-span-3 px-3 py-2 border border-neutral-300 rounded text-sm"
+                        />
+                        <input
+                          type="email"
+                          placeholder="Email"
+                          value={ct.email || ''}
+                          onChange={(e) => {
+                            const updated = [...form.contacts];
+                            updated[idx] = { ...updated[idx], email: e.target.value };
+                            setForm({ ...form, contacts: updated });
+                          }}
+                          className="sm:col-span-4 px-3 py-2 border border-neutral-300 rounded text-sm"
                         />
                         {form.contacts.length > 1 && (
                           <button
