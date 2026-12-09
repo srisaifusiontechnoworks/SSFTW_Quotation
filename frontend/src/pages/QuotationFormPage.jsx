@@ -58,6 +58,10 @@ export default function QuotationFormPage() {
       setSalespersons(sRes.data);
       setTaxes(tRes.data);
       if (csRes.data?.state) setCompanyState(csRes.data.state);
+      if (!id && csRes.data?.defaultValidityDays) {
+        const days = Number(csRes.data.defaultValidityDays);
+        setValidUntil(new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10));
+      }
       if (nextIdRes?.data?.nextQuotationId) setNextQuotationId(nextIdRes.data.nextQuotationId);
     });
   }, []);
