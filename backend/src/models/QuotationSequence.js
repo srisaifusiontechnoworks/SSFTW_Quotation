@@ -21,14 +21,14 @@ quotationSequenceSchema.statics.getNextQuotationId = async function (session = n
     options
   );
 
-  const padded = String(counter.seq).padStart(5, '0');
+  const padded = String(counter.seq).padStart(4, '0');
   return `SSFTW${padded}`;
 };
 
 quotationSequenceSchema.statics.peekNextQuotationId = async function () {
   const counter = await this.findById('quotationId').lean();
   const nextSeq = (counter?.seq || 0) + 1;
-  const padded = String(nextSeq).padStart(5, '0');
+  const padded = String(nextSeq).padStart(4, '0');
   return `SSFTW${padded}`;
 };
 
