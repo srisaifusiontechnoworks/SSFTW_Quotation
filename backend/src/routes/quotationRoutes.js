@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const {
+  getNextQuotationId,
   getDashboardStats,
   getQuotations,
   getQuotationById,
@@ -16,6 +17,7 @@ const {
 const { protect } = require('../middleware/authMiddleware');
 
 router.use(protect);
+router.get('/next-id', getNextQuotationId);
 router.get('/dashboard-stats', getDashboardStats);
 router.get('/', getQuotations);
 router.post('/draft', createDraft);

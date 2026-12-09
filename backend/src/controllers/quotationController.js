@@ -373,7 +373,17 @@ const downloadExcel = async (req, res, next) => {
   }
 };
 
+const getNextQuotationId = async (req, res, next) => {
+  try {
+    const nextQuotationId = await QuotationSequence.peekNextQuotationId();
+    res.json({ nextQuotationId });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
+  getNextQuotationId,
   getDashboardStats,
   getQuotations,
   getQuotationById,

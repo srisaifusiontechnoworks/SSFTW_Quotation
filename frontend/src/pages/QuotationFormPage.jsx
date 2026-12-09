@@ -16,6 +16,7 @@ export default function QuotationFormPage() {
   const [taxes, setTaxes] = useState([]);
   const [companyState, setCompanyState] = useState('Tamil Nadu');
   const [quotationStatus, setQuotationStatus] = useState('draft');
+  const [nextQuotationId, setNextQuotationId] = useState('');
 
   const [quotationDate, setQuotationDate] = useState(new Date().toISOString().slice(0, 10));
   const [validUntil, setValidUntil] = useState(
@@ -48,12 +49,14 @@ export default function QuotationFormPage() {
       api.get('/salespersons', { params: { status: 'active' } }),
       api.get('/taxes', { params: { status: 'active' } }),
       api.get('/company-settings'),
-    ]).then(([cRes, pRes, sRes, tRes, csRes]) => {
+      !id ? api.get('/quotations/next-id') : Promise.resolve({ data: null }),
+    ]).then(([cRes, pRes, sRes, tRes, csRes, nextIdRes]) => {
       setCustomers(cRes.data);
       setProducts(pRes.data);
       setSalespersons(sRes.data);
       setTaxes(tRes.data);
       if (csRes.data?.state) setCompanyState(csRes.data.state);
+      if (nextIdRes?.data?.nextQuotationId) setNextQuotationId(nextIdRes.data.nextQuotationId);
     });
   }, []);
 
@@ -235,6 +238,14 @@ export default function QuotationFormPage() {
             </h1>
             <p className="text-sm text-neutral-500">
               Prepared By: <span className="font-semibold text-neutral-800">{user?.name}</span>
+              {!id && nextQuotationId && (
+                <span className="ml-4">
+                  Next Quotation ID:{' '}
+                  <span className="font-mono font-semibold text-neutral-900 bg-yellow-100 px-2 py-0.5 rounded">
+                    {nextQuotationId}
+                  </span>
+                </span>
+              )}
             </p>
           </div>
           <div className="flex gap-2">
