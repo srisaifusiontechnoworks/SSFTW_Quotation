@@ -28,7 +28,6 @@ const navItems = [
   { to: '/products', label: 'Products', icon: Package, roles: ['admin', 'staff'] },
   { to: '/customers', label: 'Customers', icon: Users, roles: ['admin', 'staff'] },
   { to: '/salespersons', label: 'Salespersons', icon: Briefcase, roles: ['admin'] },
-  { to: '/prepared-by', label: 'Prepared By', icon: UserCheck, roles: ['admin'] },
   { to: '/tax-settings', label: 'Tax Settings', icon: Percent, roles: ['admin'] },
   { to: '/company-settings', label: 'Company Settings', icon: Building2, roles: ['admin'] },
   { to: '/users', label: 'User Management', icon: ShieldCheck, roles: ['admin'] },
