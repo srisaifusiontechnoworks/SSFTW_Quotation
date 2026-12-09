@@ -10,7 +10,7 @@ const {
 const { protect, authorize } = require('../middleware/authMiddleware');
 
 router.use(protect);
-router.route('/').get(getProducts).post(authorize('admin'), createProduct);
+router.route('/').get(getProducts).post(authorize('admin', 'staff'), createProduct);
 router
   .route('/:id')
   .get(getProductById)

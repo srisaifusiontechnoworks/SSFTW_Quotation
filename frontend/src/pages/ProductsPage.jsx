@@ -122,15 +122,13 @@ export default function ProductsPage() {
             Manage master products and optional constituent price breakups
           </p>
         </div>
-        {isAdmin && (
-          <button
-            onClick={openAdd}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-neutral-950 text-yellow-400 hover:bg-neutral-800 rounded-md text-sm font-semibold cursor-pointer"
-          >
-            <Plus className="w-4 h-4" />
-            Add Product
-          </button>
-        )}
+        <button
+          onClick={openAdd}
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-neutral-950 text-yellow-400 hover:bg-neutral-800 rounded-md text-sm font-semibold cursor-pointer"
+        >
+          <Plus className="w-4 h-4" />
+          Add Product
+        </button>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3">
