@@ -44,6 +44,12 @@ const customerSchema = new mongoose.Schema(
       trim: true,
       default: '',
     },
+    contacts: [
+      {
+        name: { type: String, trim: true, default: '' },
+        phone: { type: String, trim: true, default: '' },
+      },
+    ],
     status: {
       type: String,
       enum: ['active', 'inactive'],

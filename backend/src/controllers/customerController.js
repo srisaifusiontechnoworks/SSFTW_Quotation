@@ -39,7 +39,7 @@ const GSTIN_REGEX = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
 
 const createCustomer = async (req, res, next) => {
   try {
-    const { companyName, address, city, state, country, postalCode, gstin, contactNumber } =
+    const { companyName, address, city, state, country, postalCode, gstin, contactNumber, contacts } =
       req.body;
 
     if (!companyName || !address || !city || !state || !country || !postalCode || !gstin) {
@@ -62,6 +62,12 @@ const createCustomer = async (req, res, next) => {
       });
     }
 
+    const cleanContacts = Array.isArray(contacts)
+      ? contacts
+          .map((c) => ({ name: (c?.name || '').trim(), phone: (c?.phone || '').trim() }))
+          .filter((c) => c.name || c.phone)
+      : [];
+
     const customer = await Customer.create({
       companyName,
       address,
@@ -70,7 +76,8 @@ const createCustomer = async (req, res, next) => {
       country,
       postalCode,
       gstin: gstin || '',
-      contactNumber: contactNumber || '',
+      contactNumber: contactNumber || cleanContacts[0]?.phone || '',
+      contacts: cleanContacts,
     });
 
     res.status(201).json(customer);
@@ -93,6 +100,7 @@ const updateCustomer = async (req, res, next) => {
       'postalCode',
       'gstin',
       'contactNumber',
+      'contacts',
       'status',
     ];
     fields.forEach((f) => {

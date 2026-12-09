@@ -32,6 +32,7 @@ export default function QuotationFormPage() {
     country: 'India',
     postalCode: '',
     gstin: '',
+    contactPerson: '',
     contactNumber: '',
   });
   const [items, setItems] = useState([]);
@@ -78,6 +79,7 @@ export default function QuotationFormPage() {
     setCustomerId(cid);
     const found = customers.find((c) => c._id === cid);
     if (found) {
+      const firstContact = found.contacts?.[0];
       setCustomerSnapshot({
         companyName: found.companyName,
         address: found.address,
@@ -86,10 +88,16 @@ export default function QuotationFormPage() {
         country: found.country,
         postalCode: found.postalCode,
         gstin: found.gstin || '',
-        contactNumber: found.contactNumber || '',
+        contactPerson: firstContact?.name || '',
+        contactNumber: firstContact?.phone || found.contactNumber || '',
       });
     }
   };
+
+  const selectedCustomerContacts = useMemo(() => {
+    const found = customers.find((c) => c._id === customerId);
+    return found?.contacts?.filter((ct) => ct.name || ct.phone) || [];
+  }, [customers, customerId]);
 
   // Live tax calculation matching backend logic
   const applicableTaxes = useMemo(() => {
@@ -455,6 +463,42 @@ export default function QuotationFormPage() {
               }
               className="w-full px-3 py-2 border border-neutral-300 rounded text-sm uppercase"
             />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold uppercase text-neutral-600 mb-1">
+              Contact Person
+            </label>
+            {selectedCustomerContacts.length > 0 ? (
+              <select
+                value={customerSnapshot.contactPerson || ''}
+                onChange={(e) => {
+                  const selectedName = e.target.value;
+                  const match = selectedCustomerContacts.find((ct) => ct.name === selectedName);
+                  setCustomerSnapshot({
+                    ...customerSnapshot,
+                    contactPerson: selectedName,
+                    contactNumber: match ? match.phone : customerSnapshot.contactNumber,
+                  });
+                }}
+                className="w-full px-3 py-2 border border-neutral-300 rounded text-sm bg-white"
+              >
+                <option value="">-- Select Contact Person --</option>
+                {selectedCustomerContacts.map((ct, idx) => (
+                  <option key={idx} value={ct.name}>
+                    {ct.name}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                value={customerSnapshot.contactPerson || ''}
+                onChange={(e) =>
+                  setCustomerSnapshot({ ...customerSnapshot, contactPerson: e.target.value })
+                }
+                placeholder="Contact person name"
+                className="w-full px-3 py-2 border border-neutral-300 rounded text-sm"
+              />
+            )}
           </div>
           <div>
             <label className="block text-xs font-semibold uppercase text-neutral-600 mb-1">

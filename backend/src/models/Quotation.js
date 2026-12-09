@@ -79,6 +79,7 @@ const quotationSchema = new mongoose.Schema(
       country: { type: String, required: true, default: 'India' },
       postalCode: { type: String, required: true },
       gstin: { type: String, default: '' },
+      contactPerson: { type: String, default: '' },
       contactNumber: { type: String, default: '' },
     },
     salespersonId: {

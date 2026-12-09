@@ -11,6 +11,7 @@ const emptyCustomer = {
   postalCode: '',
   gstin: '',
   contactNumber: '',
+  contacts: [{ name: '', phone: '' }],
 };
 
 export default function CustomersPage() {
@@ -48,6 +49,10 @@ export default function CustomersPage() {
       postalCode: c.postalCode,
       gstin: c.gstin || '',
       contactNumber: c.contactNumber || '',
+      contacts:
+        c.contacts && c.contacts.length > 0
+          ? c.contacts.map((ct) => ({ name: ct.name || '', phone: ct.phone || '' }))
+          : [{ name: '', phone: c.contactNumber || '' }],
     });
     setEditingId(c._id);
     setError('');
@@ -244,15 +249,68 @@ export default function CustomersPage() {
                     className="w-full px-3 py-2 border border-neutral-300 rounded text-sm uppercase"
                   />
                 </div>
-                <div>
-                  <label className="block text-xs font-semibold uppercase text-neutral-600 mb-1">
-                    Contact Number
-                  </label>
-                  <input
-                    value={form.contactNumber}
-                    onChange={(e) => setForm({ ...form, contactNumber: e.target.value })}
-                    className="w-full px-3 py-2 border border-neutral-300 rounded text-sm"
-                  />
+                <div className="md:col-span-2 pt-2 border-t border-neutral-200">
+                  <div className="flex items-center justify-between mb-2">
+                    <label className="block text-xs font-semibold uppercase text-neutral-600">
+                      Contact Persons
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setForm({
+                          ...form,
+                          contacts: [...(form.contacts || []), { name: '', phone: '' }],
+                        })
+                      }
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-800 hover:text-neutral-950 cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      Add Contact Person
+                    </button>
+                  </div>
+                  <div className="space-y-2">
+                    {(form.contacts || []).map((ct, idx) => (
+                      <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                        <input
+                          placeholder="Contact Person Name"
+                          value={ct.name}
+                          onChange={(e) => {
+                            const updated = [...form.contacts];
+                            updated[idx] = { ...updated[idx], name: e.target.value };
+                            setForm({ ...form, contacts: updated });
+                          }}
+                          className="sm:col-span-6 px-3 py-2 border border-neutral-300 rounded text-sm"
+                        />
+                        <input
+                          placeholder="Contact Number"
+                          value={ct.phone}
+                          onChange={(e) => {
+                            const updated = [...form.contacts];
+                            updated[idx] = { ...updated[idx], phone: e.target.value };
+                            setForm({
+                              ...form,
+                              contacts: updated,
+                              contactNumber: idx === 0 ? e.target.value : form.contactNumber,
+                            });
+                          }}
+                          className="sm:col-span-5 px-3 py-2 border border-neutral-300 rounded text-sm"
+                        />
+                        {form.contacts.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const updated = form.contacts.filter((_, i) => i !== idx);
+                              setForm({ ...form, contacts: updated });
+                            }}
+                            className="sm:col-span-1 text-neutral-400 hover:text-red-600 flex justify-center cursor-pointer"
+                            title="Remove"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
               <div className="flex justify-end gap-3 pt-3">
