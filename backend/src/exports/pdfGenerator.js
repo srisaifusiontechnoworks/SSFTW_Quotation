@@ -323,24 +323,6 @@ const buildQuotationHtml = (q) => {
   </div>
 
   <div class="prepared-by">Prepared By: ${escapeHtml(preparedBy.name)}</div>
-  ${
-    q.editedAt
-      ? `<div style="margin-top: 10px; padding: 8px 10px; border: 1px solid #d1d5db; background-color: #f9fafb; font-size: 9.5px;">
-          <div><strong>Edited On:</strong> ${formatDate(q.editedAt)} &nbsp;|&nbsp; <strong>Edited By:</strong> ${escapeHtml(
-          q.editedBy?.name || ''
-        )}</div>
-          ${
-            q.editHistory && q.editHistory.length > 0
-              ? `<div style="margin-top: 4px;"><strong>Revision Details:</strong><ul style="margin: 2px 0 0 16px; padding: 0;">${q.editHistory[
-                  q.editHistory.length - 1
-                ].changes
-                  .map((c) => `<li>${escapeHtml(c)}</li>`)
-                  .join('')}</ul></div>`
-              : ''
-          }
-        </div>`
-      : ''
-  }
 </body>
 </html>`;
 };

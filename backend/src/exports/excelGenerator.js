@@ -266,25 +266,6 @@ const generateQuotationExcel = async (q) => {
   prepCell.value = `Prepared By: ${preparedBy.name || ''}`;
   prepCell.font = { bold: true, size: 10 };
 
-  if (q.editedAt) {
-    currentRow++;
-    sheet.mergeCells(`A${currentRow}:H${currentRow}`);
-    const editCell = sheet.getCell(`A${currentRow}`);
-    editCell.value = `Edited On: ${formatDate(q.editedAt)} | Edited By: ${q.editedBy?.name || ''}`;
-    editCell.font = { bold: true, size: 9.5, color: { argb: 'FF374151' } };
-
-    if (q.editHistory && q.editHistory.length > 0) {
-      const latestChanges = q.editHistory[q.editHistory.length - 1].changes || [];
-      latestChanges.forEach((c) => {
-        currentRow++;
-        sheet.mergeCells(`A${currentRow}:H${currentRow}`);
-        const chCell = sheet.getCell(`A${currentRow}`);
-        chCell.value = `• ${c}`;
-        chCell.font = { size: 9, color: { argb: 'FF4B5563' } };
-      });
-    }
-  }
-
   sheet.views = [{ state: 'frozen', ySplit: headerRowIdx }];
   sheet.pageSetup.printArea = `A1:H${currentRow}`;
 
